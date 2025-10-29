@@ -466,7 +466,6 @@ class BakSneppenAvalanche(ThreeDScene):
         self.set_camera_orientation(phi=70 * DEGREES, theta=45 * DEGREES)
         
         title = Text("Evolutionary Avalanche", font_size=48, color=RED)
-        title.fix_in_frame()
         title.to_edge(UP)
         
         self.play(Write(title))
