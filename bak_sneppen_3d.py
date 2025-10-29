@@ -56,7 +56,6 @@ class BakSneppenEvolution3D(ThreeDScene):
         """Create animated title and description."""
         title = Text("Bak-Sneppen Model", font_size=48, color=BLUE)
         title.to_edge(UP)
-        title.fix_in_frame()
         
         subtitle = Text(
             "Self-Organized Criticality in Evolution",
@@ -64,7 +63,6 @@ class BakSneppenEvolution3D(ThreeDScene):
             color=GRAY
         )
         subtitle.next_to(title, DOWN)
-        subtitle.fix_in_frame()
         
         self.play(
             Write(title),
@@ -179,17 +177,13 @@ class BakSneppenEvolution3D(ThreeDScene):
             axis_config={"include_numbers": False, "stroke_width": 2},
         )
         graph_axes.to_corner(DR, buff=0.5)
-        graph_axes.fix_in_frame()
         
         # Labels
         x_label = Text("Species", font_size=18).next_to(graph_axes.x_axis, DOWN, buff=0.2)
         y_label = Text("Fitness", font_size=18).next_to(graph_axes.y_axis, LEFT, buff=0.2)
-        x_label.fix_in_frame()
-        y_label.fix_in_frame()
         
         graph_title = Text("Fitness Distribution", font_size=20, color=BLUE)
         graph_title.next_to(graph_axes, UP, buff=0.2)
-        graph_title.fix_in_frame()
         
         self.play(
             Create(graph_axes),
@@ -223,7 +217,6 @@ class BakSneppenEvolution3D(ThreeDScene):
                 stroke_color=WHITE
             )
             bar.move_to(self.graph_axes.c2p(i, 0), aligned_edge=DOWN)
-            bar.fix_in_frame()
             bars.add(bar)
         
         if hasattr(self, 'fitness_chart'):
@@ -239,11 +232,9 @@ class BakSneppenEvolution3D(ThreeDScene):
         """Execute the Bak-Sneppen evolutionary dynamics."""
         iteration_counter = Integer(0, font_size=24)
         iteration_counter.to_corner(UL, buff=1)
-        iteration_counter.fix_in_frame()
         
         iteration_label = Text("Iteration: ", font_size=24)
         iteration_label.next_to(iteration_counter, LEFT, buff=0.2)
-        iteration_label.fix_in_frame()
         
         self.play(
             FadeIn(iteration_label),
@@ -347,7 +338,6 @@ class BakSneppenEvolution3D(ThreeDScene):
             Text("Self-Organized Criticality Emerges", font_size=28, color=YELLOW),
             Text("From Simple Evolutionary Rules", font_size=24, color=GRAY)
         ).arrange(DOWN, buff=0.3)
-        summary.fix_in_frame()
         
         # Fade out graph and counters
         self.play(
